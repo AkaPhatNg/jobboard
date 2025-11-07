@@ -1,0 +1,46 @@
+<!-- layout.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi" th:fragment="layout(pageTitle, content)">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <title th:text="${pageTitle} ?: 'MyWebApp'">MyWebApp</title>
+    <style>
+        /* 1) reset margin để khỏi bị khoảng trắng trên cùng */
+        html, body { height: 100%; margin: 0; }
+
+        /* 2) khung ngoài để ghim footer */
+        .page-wrap { min-height: 100vh}
+
+        /* 3) vùng chính chia 2 cột, ép các con stretch theo chiều cao */
+        .main { display: flex; align-items: stretch; min-height: 0; }
+
+        /* 4) sidebar full viewport + bám đỉnh khi scroll */
+        .sidebar { width: 240px; flex: 0 0 240px; min-height: 100vh; position: sticky; top: 0; }
+
+        .content { flex: 1 1 auto; overflow: auto; }
+        .footer { margin-top: auto; }
+    </style>
+</head>
+<body>
+<div class="page-wrap d-flex">
+    <div class="main ">
+        <!-- sidebar trái -->
+        <div th:replace="~{fragments/common :: sidebar}"></div>
+
+        <!-- content phải -->
+        <main class="content p-3">
+            <!-- chỗ inject nội dung trang con -->
+            <div th:replace="${content}"></div>
+        </main>
+    </div>
+
+    <!-- footer cuối trang -->
+    <div th:replace="~{fragments/common :: footer}"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
